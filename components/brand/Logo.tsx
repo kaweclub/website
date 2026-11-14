@@ -14,7 +14,7 @@ export function Logo({ tone = "light", size = 34, className }: LogoProps) {
     <span className={cn("inline-flex items-center gap-2", className)}>
       <Mark size={size} tone={tone} />
       <span
-        className={cn("font-bold leading-none tracking-[-0.045em]", tone === "light" ? "text-night" : "text-cotton")}
+        className={cn("font-bold leading-none tracking-[-0.045em]", tone === "light" ? "text-night" : "text-cream")}
         style={{ fontSize: size * 0.88 }}
       >
         kawe

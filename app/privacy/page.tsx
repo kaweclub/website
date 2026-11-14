@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <PageShell>
+    <PageShell darkHero>
       <LegalDocument doc={privacy} />
     </PageShell>
   );

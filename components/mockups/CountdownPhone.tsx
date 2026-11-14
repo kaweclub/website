@@ -1,4 +1,5 @@
 import { Check, Lock, Timer } from "lucide-react";
+import { Progress } from "@/components/ui/progress";
 import type { MockupContent } from "@/types/content";
 import { ClubHeader } from "./ClubHeader";
 import { PhoneFrame } from "./PhoneFrame";
@@ -7,7 +8,7 @@ import { StatusBadge } from "./StatusBadge";
 /** Club home during the reveal countdown. Static: it sits in the hero, which shows before any JavaScript loads. */
 export function CountdownPhone({ data }: { data: MockupContent }) {
   const { club, chapter, countdown } = data;
-  const progress = `${Math.round((countdown.submitted / club.members) * 100)}%`;
+  const progress = Math.round((countdown.submitted / club.members) * 100);
 
   return (
     <PhoneFrame
@@ -25,9 +26,11 @@ export function CountdownPhone({ data }: { data: MockupContent }) {
           </div>
           <p className="mt-3 text-[38px] font-bold leading-none tracking-tight">{countdown.remaining}</p>
           <p className="mt-1.5 text-[11px] text-ink-2">until thoughts are revealed and chat opens</p>
-          <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-adire-soft">
-            <div className="h-1.5 rounded-full bg-osun" style={{ width: progress }} />
-          </div>
+          <Progress
+            value={progress}
+            aria-label="Thoughts submitted"
+            className="mt-3 *:data-[slot=progress-track]:h-1.5 *:data-[slot=progress-track]:bg-adire-soft **:data-[slot=progress-indicator]:rounded-full **:data-[slot=progress-indicator]:bg-osun"
+          />
           <p className="mt-2 text-[10px] text-ink-2">
             {countdown.submitted} of {club.members} submitted · late thoughts still count
           </p>

@@ -3,6 +3,8 @@ import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { MotionProvider } from "@/components/motion/MotionProvider";
+import { ThemeProvider } from "@/components/theme/ThemeProvider";
+import { TooltipProvider } from "@/components/ui/tooltip";
 import { site } from "@/config/site";
 import { themeColor } from "@/lib/brand";
 import "./globals.css";
@@ -41,14 +43,22 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor,
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: themeColor },
+    { media: "(prefers-color-scheme: dark)", color: "#0E132E" },
+  ],
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-GB" className={inter.variable}>
+    // suppressHydrationWarning: next-themes adds the theme class to <html> before React loads.
+    <html lang="en-GB" className={inter.variable} suppressHydrationWarning>
       <body className="font-sans antialiased">
-        <MotionProvider>{children}</MotionProvider>
+        <ThemeProvider>
+          <MotionProvider>
+            <TooltipProvider>{children}</TooltipProvider>
+          </MotionProvider>
+        </ThemeProvider>
         {/* Cookieless page-view stats. Turn on under Project → Analytics in Vercel. */}
         <Analytics />
         {/* Real-visitor loading speed (Core Web Vitals). Turn on under Project → Speed Insights in Vercel. */}

@@ -4,17 +4,13 @@ import { motion } from "framer-motion";
 import { Eye, Send } from "lucide-react";
 import { easeOut } from "@/components/motion/easing";
 import { cn } from "@/lib/utils";
-import type { AvatarTone, MockupContent } from "@/types/content";
+import type { MockupContent } from "@/types/content";
 import { ClubHeader } from "./ClubHeader";
+import { MemberAvatar } from "./MemberAvatar";
 import { PhoneFrame } from "./PhoneFrame";
 import { StatusBadge } from "./StatusBadge";
 
 const inView = { once: true, amount: 0.4 } as const;
-
-const avatarStyles: Record<AvatarTone, string> = {
-  osun: "bg-osun-deep",
-  adire: "bg-adire",
-};
 
 /** Revealed thoughts and discussion. The thoughts un-blur as it scrolls into view, like the real reveal. */
 export function RevealPhone({ data }: { data: MockupContent }) {
@@ -43,9 +39,7 @@ export function RevealPhone({ data }: { data: MockupContent }) {
             transition={{ duration: 0.8, ease: easeOut, delay: 0.3 + i * 0.25 }}
           >
             <div className="flex items-center gap-2">
-              <span className={cn("grid h-6 w-6 place-items-center rounded-full text-[10px] font-semibold text-white", avatarStyles[t.avatar])}>
-                {t.author[0]}
-              </span>
+              <MemberAvatar tone={t.avatar} initial={t.author[0]} />
               <span className="text-[11px] font-semibold">{t.author}</span>
             </div>
             <p className="mt-1.5 text-[11px] leading-snug text-ink-2">{t.text}</p>
@@ -71,7 +65,7 @@ export function RevealPhone({ data }: { data: MockupContent }) {
 
         <div className="flex items-center gap-2 pt-1">
           <div className="flex-1 rounded-full bg-white px-3 py-2 text-[10px] text-ink-3">Message the group</div>
-          <span className="grid h-7 w-7 place-items-center rounded-full bg-adire text-cotton">
+          <span className="grid h-7 w-7 place-items-center rounded-full bg-adire text-cream">
             <Send className="size-3.5" />
           </span>
         </div>

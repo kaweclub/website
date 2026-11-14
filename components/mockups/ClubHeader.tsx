@@ -1,3 +1,4 @@
+import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import type { MockupContent } from "@/types/content";
 
@@ -9,11 +10,17 @@ export function ClubHeader({ club }: { club: MockupContent["club"] }) {
       <p className="text-[10px] text-ink-3">
         {club.book} · {club.members} members
       </p>
-      <div className="mt-2 flex justify-center gap-1.5 text-[9px] font-medium">
+      <div className="mt-2 flex justify-center gap-1.5">
         {club.chapterGroups.map((g) => (
-          <span key={g.label} className={cn("rounded-full px-2 py-0.5", g.current ? "bg-adire-soft text-adire" : "bg-white text-ink-3")}>
+          <Badge
+            key={g.label}
+            className={cn(
+              "h-auto rounded-full px-2 py-0.5 text-[9px] font-medium",
+              g.current ? "bg-adire-soft text-adire" : "bg-white text-ink-3",
+            )}
+          >
             {g.label}
-          </span>
+          </Badge>
         ))}
       </div>
     </div>

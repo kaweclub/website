@@ -8,12 +8,14 @@ import { SocialLinks } from "@/components/common/SocialLinks";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import { ThemeSwitch } from "@/components/theme/ThemeSwitch";
 import { routes, site } from "@/config/site";
+import { cn } from "@/lib/utils";
 import { layoutCopy } from "@/content/layout";
 import type { NavLink } from "@/types/site";
 
-/** Slide-out menu for small screens. */
-export function MobileNav({ links }: { links: readonly NavLink[] }) {
+/** Slide-out menu for small screens. `tone` colours the hamburger for light or dark backgrounds. */
+export function MobileMenu({ links, tone = "dark" }: { links: readonly NavLink[]; tone?: "light" | "dark" }) {
   const [open, setOpen] = useState(false);
   // The menu locks page scrolling while open, so we jump to the section once it has fully closed.
   const pendingHash = useRef<string | null>(null);
@@ -36,7 +38,18 @@ export function MobileNav({ links }: { links: readonly NavLink[] }) {
 
   return (
     <Sheet open={open} onOpenChange={setOpen} onOpenChangeComplete={scrollToPending}>
-      <SheetTrigger render={<Button variant="ghost" size="icon-lg" className="size-11 hover:bg-muted md:hidden" />}>
+      <SheetTrigger
+        render={
+          <Button
+            variant="ghost"
+            size="icon-lg"
+            className={cn(
+              "size-11 rounded-full transition-colors lg:hidden",
+              tone === "light" ? "text-cream hover:bg-cream/10 hover:text-cream" : "text-night hover:bg-muted",
+            )}
+          />
+        }
+      >
         <Menu className="size-5" />
         <span className="sr-only">{layoutCopy.menu.open}</span>
       </SheetTrigger>
@@ -55,7 +68,7 @@ export function MobileNav({ links }: { links: readonly NavLink[] }) {
                 <a
                   href={l.href}
                   onClick={(e) => handleLinkClick(e, l.href)}
-                  className="flex min-h-14 items-center justify-between text-lg font-semibold text-night hover:text-adire"
+                  className="flex min-h-14 items-center justify-between text-lg font-semibold text-night hover:text-adire dark:hover:text-adire-mist"
                 >
                   {l.label}
                   <ChevronRight className="size-5 text-ink-3" aria-hidden="true" />
@@ -70,6 +83,8 @@ export function MobileNav({ links }: { links: readonly NavLink[] }) {
         </ButtonLink>
 
         <Separator className="bg-line" />
+
+        <ThemeSwitch />
 
         <div>
           <p className="text-sm font-semibold">{layoutCopy.footer.follow}</p>

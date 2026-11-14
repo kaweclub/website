@@ -19,6 +19,11 @@ export const privacy: LegalDocumentContent = {
       can ask us to do with it.
     </>
   ),
+  contact: {
+    title: "Questions about your data?",
+    body: "Ask us anything, or ask us to see, correct or delete what we hold. We reply within one month.",
+    action: { label: `Email ${site.supportEmail}`, href: `mailto:${site.supportEmail}` },
+  },
   sections: [
     {
       title: "Who we are",

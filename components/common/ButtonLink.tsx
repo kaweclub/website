@@ -6,10 +6,19 @@ const variants = {
   primary: cn(buttonVariants({ size: "xl" }), "hover:bg-adire-deep"),
   secondary: cn(
     buttonVariants({ variant: "outline", size: "xl" }),
-    "border-line bg-white text-night hover:border-adire hover:bg-white",
+    "border-line bg-white text-night hover:border-adire hover:bg-white dark:hover:border-adire-mist",
+  ),
+  /** Osun orange, for dark indigo backgrounds. Deep Osun keeps white text above 4.5:1 contrast. */
+  accent: cn(buttonVariants({ size: "xl" }), "bg-osun-deep text-paper hover:bg-osun-deep hover:brightness-110"),
+  /** Outline on dark indigo backgrounds. */
+  ghostInverse: cn(
+    buttonVariants({ variant: "outline", size: "xl" }),
+    "border-cream/30 bg-transparent text-cream hover:border-cream hover:bg-cream/10 hover:text-cream",
   ),
   /** Compact version for the header. */
-  compact: cn(buttonVariants({ size: "lg" }), "h-11 rounded-xl px-4 font-semibold hover:bg-adire-deep"),
+  compact: cn(buttonVariants({ size: "lg" }), "h-11 rounded-full px-5 font-semibold hover:bg-adire-deep"),
+  /** Compact Osun version for the header while it sits over the dark hero. */
+  compactAccent: cn(buttonVariants({ size: "lg" }), "h-11 rounded-full bg-osun-deep px-5 font-semibold text-paper hover:bg-osun-deep hover:brightness-110"),
 } as const;
 
 interface ButtonLinkProps {

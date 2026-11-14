@@ -18,13 +18,75 @@
   --color-cotton: #f7f3ea;
   --color-line: #e6dfcf;
 
+  /*
+   * Fixed colours: never change with the theme. Use these for text or fills that sit on a
+   * brand or dark background (e.g. cream text on the hero, white initials on an avatar).
+   */
+  --color-cream: #f7f3ea;
+  --color-paper: #ffffff;
+  --color-midnight: #15122e;
+  --color-dusk: #4a4766;
+
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-heading: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+/*
+ * Dark theme. `next-themes` puts `class="dark"` on <html>. The surface colours flip
+ * (cotton = page, white = cards, night/ink = text, line = borders); brand colours and the
+ * fixed colours above stay put. `.theme-light` restores the light palette inside it
+ * (used for the phone mockups, which show the app's own light screens).
+ * `dark:` utilities are suppressed inside `.theme-light` as well.
+ */
+@custom-variant dark (&:where(.dark, .dark *):not(:where(.theme-light, .theme-light *)));
+
+/* `:root.dark` (not `.dark`) so it outranks the `:root` defaults below regardless of order. */
+:root.dark {
+  color-scheme: dark;
+  --color-cotton: #0e132e;
+  --color-white: #161d40;
+  --color-night: #f3eee3;
+  --color-ink-2: #c3c5dd;
+  --color-ink-3: #9a9dbd;
+  --color-line: #2a3361;
+  --color-adire-soft: #1f2a5f;
+  --color-osun-soft: #3b2219;
+  --mark-spine: #f7f3ea;
+  --mark-turn: #ff8a63;
+  --mark-page: #8ea2f0;
+  --muted: #1b2350;
+  --primary-foreground: #f7f3ea;
+  --accent-foreground: var(--color-adire-mist);
+  --card: var(--color-white);
+  --secondary: var(--color-white);
+}
+
+.theme-light {
+  color-scheme: light;
+  --color-cotton: #f7f3ea;
+  --color-white: #ffffff;
+  --color-night: #15122e;
+  --color-ink-2: #4a4766;
+  --color-ink-3: #6b6787;
+  --color-line: #e6dfcf;
+  --color-adire-soft: #e6ebf8;
+  --color-osun-soft: #fdeae2;
+  --mark-spine: #15122e;
+  --mark-turn: #e0603a;
+  --mark-page: #233a8c;
+  --muted: #efe9dc;
+  --accent-foreground: var(--color-adire);
+  --card: #ffffff;
+  --secondary: #ffffff;
 }
 
 /* shadcn/ui tokens, mapped onto the brand palette above. */
 :root {
   --radius: 0.75rem;
+  /* The light Mark's colours (components/brand/Mark.tsx), flipped in .dark above. */
+  --mark-spine: #15122e;
+  --mark-turn: #e0603a;
+  --mark-page: #233a8c;
   --background: var(--color-cotton);
   --foreground: var(--color-night);
   --card: #ffffff;
@@ -32,7 +94,7 @@
   --popover: var(--color-cotton);
   --popover-foreground: var(--color-night);
   --primary: var(--color-adire);
-  --primary-foreground: var(--color-cotton);
+  --primary-foreground: var(--color-cream);
   --secondary: #ffffff;
   --secondary-foreground: var(--color-night);
   --muted: #efe9dc;
@@ -77,9 +139,39 @@
   body {
     @apply bg-background text-foreground;
   }
-  /* Keep section headings clear of the sticky header when jumping to them. */
+  /* Keep sections clear of the fixed navbar (the floating pill ends at 84px) when jumping to them. */
   section[id] {
-    scroll-margin-top: 5rem;
+    scroll-margin-top: 6rem;
+  }
+}
+
+/* Grid beam (components/brand/GridBeam.tsx): beams travel the full width/height of the grid. */
+@keyframes grid-beam-x {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100cqw);
+  }
+}
+
+@keyframes grid-beam-y {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(100cqh);
+  }
+}
+
+/* Paused (e.g. hidden behind the 3D cubes) or reduced motion: no moving beams. */
+.grid-beam[data-paused] .grid-beam-ray {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grid-beam-ray {
+    display: none;
   }
 }
 

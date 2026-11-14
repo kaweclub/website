@@ -2,7 +2,7 @@ import { cn } from "@/lib/utils";
 
 const tones = {
   /** On light backgrounds. */
-  default: "text-osun-deep",
+  default: "text-osun-deep dark:text-osun-bright",
   /** On the indigo Adire background. */
   inverse: "text-osun-bright",
 } as const;

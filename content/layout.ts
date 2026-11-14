@@ -7,8 +7,16 @@ export const layoutCopy = {
     open: "Open menu",
     description: "Site navigation",
   },
+  theme: {
+    label: "Appearance",
+    toggle: "Change theme",
+  },
+  legal: {
+    toc: "On this page",
+    updated: "Last updated",
+  },
   footer: {
-    contact: "Contact",
+    navLabel: "Footer",
     follow: "Follow along",
     rights: "All rights reserved.",
     privacy: "Privacy notice",

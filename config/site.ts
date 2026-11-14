@@ -13,8 +13,10 @@ export const routes = {
 export const sections = {
   top: "top",
   how: "how",
+  tour: "tour",
   why: "why",
   name: "name",
+  faq: "faq",
 } as const;
 
 const socials: readonly SocialLink[] = [
@@ -46,8 +48,10 @@ export const site: SiteConfig = {
 
   navLinks: [
     { href: `${routes.home}#${sections.how}`, label: "How it works" },
+    { href: `${routes.home}#${sections.tour}`, label: "The app" },
     { href: `${routes.home}#${sections.why}`, label: "Why Kawe" },
     { href: `${routes.home}#${sections.name}`, label: "The name" },
+    { href: `${routes.home}#${sections.faq}`, label: "FAQ" },
   ],
 
   socials,
