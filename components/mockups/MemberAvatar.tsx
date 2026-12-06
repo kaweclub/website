@@ -17,10 +17,13 @@ interface MemberAvatarProps {
   className?: string;
 }
 
-/** A sample reader's avatar: a brand-coloured circle with their initial. */
+/**
+ * A sample reader's avatar: a brand-coloured circle with their initial.
+ * Hidden from screen readers: the name always sits next to it, so the initial would be read twice ("A Ada").
+ */
 export function MemberAvatar({ tone, initial, size = "sm", className }: MemberAvatarProps) {
   return (
-    <Avatar size={size} className={cn("after:border-transparent dark:ring-1 dark:ring-cream/25", className)}>
+    <Avatar aria-hidden="true" size={size} className={cn("after:border-transparent dark:ring-1 dark:ring-cream/25", className)}>
       <AvatarFallback className={cn("text-[10px] font-semibold text-paper", tones[tone])}>{initial}</AvatarFallback>
     </Avatar>
   );

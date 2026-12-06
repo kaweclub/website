@@ -17,10 +17,13 @@ export function WritePhone({ data }: { data: MockupContent }) {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, amount: 0.5 });
   const reduceMotion = useReducedMotion();
-  const [typed, setTyped] = useState(0);
+  // Starts with the full note ("Saved"), so the HTML, link previews and crawlers never see an
+  // empty, stuck-looking draft. The first time the phone scrolls into view it clears and types.
+  const [typed, setTyped] = useState(draft.length);
 
   useEffect(() => {
     if (!inView || reduceMotion) return;
+    setTyped(0);
     const timer = setInterval(() => {
       setTyped((n) => {
         if (n >= draft.length) {
